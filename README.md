@@ -6,6 +6,9 @@ HVCMan is a lightweight Windows app for IT admins, in the spirit of RDCMan but b
 host or a cluster and it discovers every VM, then opens consoles in tabs. These are the same consoles
 `vmconnect.exe` gives you, without hunting for which node a VM is on.
 
+Connect it to your own **Bitwarden** vault and guest logins come straight from there when you connect.
+Passwords never have to be saved on the PC, and the vault locks itself when you're done.
+
 ![HVCMan showing a failover cluster, its nodes and VMs](docs/images/cluster.png)
 
 **[⬇ Download the latest release](../../releases/latest)**  ·  [Install guide](docs/install.md)  ·  [Getting started](docs/getting-started.md)
@@ -22,8 +25,17 @@ host or a cluster and it discovers every VM, then opens consoles in tabs. These 
   detected automatically.
 - **Organise your way.** By cluster and host, cluster nodes, Hyper-V VM groups, physical hosts, or a flat A–Z list.
   Search across everything.
-- **Credential profiles.** Saved guest logins assigned to a VM group or a single VM, encrypted with Windows
-  DPAPI. They can also come straight from a self-hosted **Bitwarden** vault.
+- **Bitwarden vault integration.** Use your self-hosted Bitwarden server (lite or on-premises) as the source of
+  guest credentials. Pick a vault item once and HVCMan fetches it when you connect. Personal, organisation and
+  collection items all work.
+  - Only the item ID is stored on the PC; the password stays in the vault.
+  - The vault is locked at start-up and unlocked once when first needed. It locks again when you close HVCMan
+    or lock Windows; a strict mode locks after every connection.
+  - Self-signed and internal-CA servers are supported. Business accounts can sign in with an API key.
+  - [More about the vault](docs/bitwarden.md)
+- **Credential profiles.** Named guest logins, such as "Domain admin" or "ubuntu", assigned to a VM group or a
+  single VM. Each is either linked to a vault item or saved locally, encrypted with Windows DPAPI for your
+  account only.
 - **Shared setup for multi-user servers.** An administrator publishes the main hosts, clusters and vault server
   once. Everyone who signs in to that PC gets them, and each person still signs in as themselves.
 - **Read-only by design.** HVCMan never starts, stops or changes a VM. It's for access only.
